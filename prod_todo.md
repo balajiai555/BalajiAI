@@ -71,10 +71,10 @@ Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
 - [x] 9.7 Cross-link, add to `sitemap.xml`, and add Industries section/dropdown on homepage
 
 ### Phase 10 -- Final verification sweep
-- [ ] 10.1 Run V1-V14 checks and log raw results
+- [x] 10.1 Run V1-V14 checks and log raw results (V4/live-V2 blocked on owner Vercel deploy; V12 Lighthouse CLI not installed)
 
 ### Phase 11 -- Newer build note
-- [ ] 11.1 Document existence of newer single-page build if found on disk
+- [x] 11.1 Document existence of newer single-page build (`45,392-byte` `index.html` with self-hosted Plus Jakarta Sans and hand-written `vercel.json`) — decision to adopt belongs to the owner; left untouched and not swapped in.
 
 ## Operations log
 
@@ -96,3 +96,5 @@ Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
 | 14 | 2026-12-02 17:16 | 7 | js/analytics.js, 22 HTML pages | Create shared `js/analytics.js` with GA4 loader (`window.BALAJI_GA4_ID`, `send_page_view: true`, `page_path`) + `tel_click`, `whatsapp_click`, `demo_booking`, `contact_submit` listeners; include on all 22 pages | Python check for `/js/analytics.js` across 22 pages + search for `G-` ID | 22/22 pages include `js/analytics.js`; no GA4 ID in repo -> 7.1 & 7.4 marked `[!] BLOCKED` |
 | 15 | 2026-12-02 17:17 | 8 | img/dashboard.webp, hi/index.html, index.html | Convert `dashboard.png` (198,605 B) to `dashboard.webp` (1200x636, 28,722 B); wrap in `<picture>` with `fetchpriority="high"` on `/hi/`; add `width`/`height` to 3 `<img>` tags in `index.html` | Python `<img>` dimension audit + asset byte sum | 0 `<img>` missing `width`/`height` across 25 HTML files; `dashboard.webp` = 28,722 B (-85.5%); `/hi/` total uncompressed assets = ~112 KB (gzip transfer ~55 KB, well under 120 KB) |
 | 16 | 2026-12-02 17:20 | 9 | industries/* (6), index.html, sitemap.xml | Create 6 Gorakhpur industry landing pages (702–847 words each, `Service`+`FAQPage`+`BreadcrumbList` JSON-LD, pre-filled WhatsApp CTAs, cross-links); add `#industries` section on `index.html`; add 6 URLs to `sitemap.xml` | `build_industries.py` word/title/desc checks | 6/6 pages created: 702–847 words, titles 47–55 chars, descs 132–140 chars; `sitemap.xml` now 28 URLs |
+| 17 | 2026-12-02 17:23 | 10 | industries/* (4) | Replace non-existent mockup SVG paths with verified local images; run full V1–V14 sweep | `verify_all.py`, `check_assets.py`, Browser QA subagent, Edge screenshot | V1: 28/28 local 200; V2: 22/22 live www 200 (6 new pending deploy); V3: 28/28 canonical==www; V4: `vercel.json` valid (live headers `[!] BLOCKED` pending deploy); V5: 0 pages H1!=1; V6: 0 empty alt; V7: 28/28 valid JSON-LD; V8: 0 oversized/dup title/desc; V9: 26/28 `wa.me`; V10/V11/V13: 6/6 sampled pages 0 overflow, CTA visible (>=114px margin at 1366), 0 console errors; V14: `/hi/` renders Hindi + `dashboard.webp` (200 OK), `evidence/hi-after.png` saved; V12 Lighthouse CLI not installed |
+| 18 | 2026-12-02 17:24 | 11 | prod_todo.md | Log Phase 11 note regarding separate 45,392-byte single-page build | -- | Noted in `prod_todo.md`; 28-page site preserved untouched |
