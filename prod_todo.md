@@ -50,10 +50,10 @@ Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
 - [x] 6.2 Validate all JSON-LD blocks parse without error across all 22 pages
 
 ### Phase 7 -- Google Analytics 4
-- [ ] 7.1 Obtain GA4 Measurement ID from owner (`G-XXXXXXXXXX`)
-- [ ] 7.2 Add gtag snippet to shared `js/main.js`
-- [ ] 7.3 Instrument `tel_click`, `whatsapp_click`, `demo_booking`, `contact_submit`
-- [ ] 7.4 Verify on preview via GA4 DebugView / Realtime
+- [!] 7.1 Obtain GA4 Measurement ID from owner (`G-XXXXXXXXXX`) -- needs owner: no GA4 ID in repo or env
+- [x] 7.2 Add gtag snippet to shared `js/analytics.js` included once per page across all 22 pages
+- [x] 7.3 Instrument `tel_click`, `whatsapp_click`, `demo_booking`, `contact_submit`
+- [!] 7.4 Verify on preview via GA4 DebugView / Realtime -- needs owner: depends on 7.1 GA4 Measurement ID
 
 ### Phase 8 -- Performance: `/hi/` image
 - [ ] 8.1 Compress `dashboard.png` to WebP (< 40 KB) with PNG fallback via `<picture>`
@@ -93,3 +93,4 @@ Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
 | 11 | 2026-12-02 17:13 | 4 | vercel.json | Inventory embeds (`<iframe`, `<embed`, `<object`); create `vercel.json` with 6 security headers; check Vercel CLI | `Select-String` across 25 HTML files; `json.load(open('vercel.json'))`; `vercel --version` | 0 embeds found; `vercel.json` valid JSON with 6 headers; `vercel` CLI missing -> 4.3/4.4 marked `[!] BLOCKED` |
 | 12 | 2026-12-02 17:14 | 5 | about/index.html, hi/services/ai-marketing-chatgpt-content/index.html, index.html, grocki/privacy-policy/index.html | Rewrite measured titles >60 and descriptions >160: `about` title 70->55, desc 175->141; `hi/services/ai-marketing-chatgpt-content` title 61->56; `index.html` desc 216->142; `grocki/privacy-policy` desc 194->146 | `check_meta.py` across all 25 HTML files | 25/25 HTML files have title <=60 and desc <=160; 0 duplicates across all 22 sitemap pages |
 | 13 | 2026-12-02 17:15 | 6 | hi/services/* (3), privacy-policy/index.html, terms/index.html | Add `Service` (`hi-IN`) + `BreadcrumbList` JSON-LD to 3 Hindi service pages and `WebPage` + `BreadcrumbList` to `/privacy-policy/` & `/terms/` | `check_jsonld.py` across all 22 sitemap pages | `JSON-LD valid: 22/22 sitemap pages, 22 blocks parsed without error` |
+| 14 | 2026-12-02 17:16 | 7 | js/analytics.js, 22 HTML pages | Create shared `js/analytics.js` with GA4 loader (`window.BALAJI_GA4_ID`, `send_page_view: true`, `page_path`) + `tel_click`, `whatsapp_click`, `demo_booking`, `contact_submit` listeners; include on all 22 pages | Python check for `/js/analytics.js` across 22 pages + search for `G-` ID | 22/22 pages include `js/analytics.js`; no GA4 ID in repo -> 7.1 & 7.4 marked `[!] BLOCKED` |
