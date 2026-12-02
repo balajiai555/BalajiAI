@@ -823,11 +823,31 @@ ul {
 }
 
 .hero-title {
-  color: #0B242C;
+  background: linear-gradient(90deg, #0B242C 0%, #0D6E6E 25%, #10B981 50%, #F5A623 75%, #0D6E6E 100%);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.28));
+  animation: heroColorGlow 6s ease-in-out infinite;
+}
+
+@keyframes heroColorGlow {
+  0% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 10px rgba(13, 110, 110, 0.25));
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.45));
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 10px rgba(13, 110, 110, 0.25));
+  }
 }
 
 .hero-title .highlight-teal {
-  color: var(--primary);
   position: relative;
   display: inline-block;
 }
