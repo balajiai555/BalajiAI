@@ -100,3 +100,91 @@ Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
 | 18 | 2026-12-02 17:24 | 11 | prod_todo.md | Log Phase 11 note regarding separate 45,392-byte single-page build | -- | Noted in `prod_todo.md`; 28-page site preserved untouched |
 | 19 | 2026-12-02 17:36 | 4, 10 | -- | Merge `fix/prod-hardening` to `main` and push to GitHub for auto-deploy | `curl.exe -sI https://www.balajiailab.com/` + `curl.exe` across 28 sitemap URLs | `HTTP/1.1 200 OK`, all 6 security headers active; `28/28` live sitemap URLs returned `200` with empty redirect_url |
 | 20 | 2026-12-02 17:37 | 7 | prod_todo.md | Mark GA4 Measurement ID (`7.1`, `7.4`) as skipped per owner request | Python checklist count | `42 done, 0 blocked, 2 skipped` |
+
+---
+
+# Part C -- Local SEO Build (`seo/local-districts`)
+
+Branch:   seo/local-districts
+Started:  2026-12-02 18:31 IST
+Operator: Antigravity
+Owner:    Chandan Gupta, Balaji AI Lab
+
+## Status checklist (Local SEO)
+
+### Phase 0 -- Baseline
+- [x] C0.1 Locate production tree (`e:\social`, `index.html` 121,983 B baseline) and confirm `www.balajiailab.com`
+- [x] C0.2 Record Local SEO baseline (home title, home H1, district title count, district mentions, GBP map refs)
+- [x] C0.3 Create branch `seo/local-districts`
+
+### Phase 1 -- Google Business Profile asset pack (`seo/gbp/`)
+- [ ] C1.1 `seo/gbp/01-setup.md`
+- [ ] C1.2 `seo/gbp/02-profile-copy.md` (700-740 chars description, categories, services, attributes)
+- [ ] C1.3 `seo/gbp/03-photos-checklist.md`
+- [ ] C1.4 `seo/gbp/04-review-requests.md` (4 real clients only)
+- [ ] C1.5 `seo/gbp/05-posts-calendar.md` (8 fortnightly drafts)
+- [ ] C1.6 `seo/gbp/06-citations.md` (NAP directory checklist)
+
+### Phase 2 -- Homepage signal
+- [ ] C2.1 Update home `<title>` to `Software & AI Development in Gorakhpur | Balaji AI Lab` & add district coverage line under H1
+- [ ] C2.2 Ensure `ProfessionalService` JSON-LD with verbatim NAP, 5 `areaServed` districts, `sameAs` Maps + 4 live projects
+- [ ] C2.3 Add "Service Areas" block to footer across all pages
+
+### Phase 3 -- Kushinagar district page
+- [ ] C3.1 Build `/software-development-company-kushinagar/` (1,200-1,500 words, 10 sections, schema, `sitemap.xml`)
+
+### Phase 4 -- Gorakhpur district page
+- [ ] C4.1 Build `/software-development-company-gorakhpur/` (1,400-1,800 words, honest Kaptanganj office, schema, `sitemap.xml`)
+
+### Phase 5 -- Service Areas hub
+- [ ] C5.1 Build `/service-areas/` linking Kushinagar & Gorakhpur + unique sentence per district + `sitemap.xml`
+
+### Phase 6 -- Deoria, Basti, Maharajganj (Conditional)
+- [-] C6.1 Conditional build skipped until Phase 3 & 4 are live and confirmed indexed (`site:balajiailab.com`)
+
+### Phase 7 -- Internal linking & nav
+- [ ] C7.1 Decision on nav vs footer for Service Areas (keep in footer due to 1366px nav width)
+- [ ] C7.2 Link every `/services/*` page to Kushinagar & Gorakhpur; link each district page to 3+ services
+- [ ] C7.3 Verify >= 2 inbound internal links per new page
+
+### Phase 8 -- Review engine
+- [ ] C8.1 Add "Leave a review" CTA in footer/contact pointing to `[OWNER TO CONFIRM: review link]`
+- [!] C8.2 Add `Review` + `aggregateRating` JSON-LD -- needs owner: real Google reviews after GBP verification
+
+### Phase 9 -- Rank watchlist seed
+- [ ] C9.1 Seed Part D with 12 queries and manual incognito check instructions
+
+### Section 7 -- Final verification
+- [ ] C10.1 Run V1-V12 checks and log raw results
+
+## Local SEO Operations log
+| # | IST time | Phase | Files | Operation | Verification | Result |
+|---|----------|-------|-------|-----------|--------------|--------|
+| 21 | 2026-12-02 18:32 | C0 | -- | Measure Local SEO baseline & create branch `seo/local-districts` | `seo_baseline.py` across 28 sitemap pages | Home title `Global AI & Software Engineering Lab | Balaji AI Lab` (52 chars, no district); titles with district `15/28` (discrepancy vs 9/22 due to 6 Gorakhpur industry pages added in Part A); Gorakhpur 319/26p, Kushinagar 185/28p, Kaptanganj 77/28p, Purvanchal 100/22p, Deoria 55/24p, Basti 30/16p, Maharajganj 29/16p; GBP map refs `9` (`https://maps.app.goo.gl/rZYJkqDBt5zKFANa9`, discrepancy vs prompt's `share.google` after owner update) |
+
+## Owner action queue
+| # | Action | Why it matters | Exact steps | Blocking status |
+|---|---|---|---|---|
+| 1 | Complete & verify Google Business Profile (`Balaji AI Lab`) | Map pack ranks above organic results in Kushinagar & Gorakhpur | Follow `seo/gbp/01-setup.md` & `02-profile-copy.md`; complete video/phone/postcard verification | In progress by owner |
+| 2 | Collect first 5 real Google reviews from live clients | Strongest local ranking & trust signal | Copy GBP review link from dashboard -> send drafts in `seo/gbp/04-review-requests.md` to Anuradha Sweets, Rameshwaram Cruise, Grocki, MealQR | Blocked on #1 |
+| 3 | Upload 8-10 real office & live software photos to GBP | Prevents stock-photo rejection & boosts profile engagement | Follow `seo/gbp/03-photos-checklist.md` (exterior signboard, workspace, live screens) | Blocked on #1 |
+| 4 | Submit consistent NAP to Indian directories | Builds local citation authority | Use exact NAP from `seo/gbp/06-citations.md` on Bing Places, Apple Business Connect, Justdial, IndiaMART, Sulekha, TradeIndia | Ready after #1 |
+| 5 | Confirm open `[OWNER TO CONFIRM]` items | Removes placeholders in copy & review CTA | Provide working hours, typical project timeline, and verified GBP review link | Pending owner input |
+
+## Rank watchlist
+> **How to check:** Open an Incognito browser window, set location to the target district (or test from that city), search the exact query on Google, and record the date, observed position (e.g., `Map #2`, `Organic #4`, or `Not in top 50`). Never record an unverified position.
+
+| # | Query | District page | Position | Date checked | Notes |
+|---|---|---|---|---|---|
+| 1 | software development company in kushinagar | `/software-development-company-kushinagar/` | | | |
+| 2 | software company in kushinagar | `/software-development-company-kushinagar/` | | | |
+| 3 | software development company in gorakhpur | `/software-development-company-gorakhpur/` | | | |
+| 4 | software company in gorakhpur | `/software-development-company-gorakhpur/` | | | |
+| 5 | software development company in deoria | `/service-areas/` | | | |
+| 6 | software company in deoria | `/service-areas/` | | | |
+| 7 | software company in basti | `/service-areas/` | | | |
+| 8 | software company in maharajganj | `/service-areas/` | | | |
+| 9 | restaurant pos software kushinagar | `/services/billing-pos-software/` | | | |
+| 10 | school erp software gorakhpur | `/industries/school-website-design-gorakhpur/` | | | |
+| 11 | website design gorakhpur | `/industries/school-website-design-gorakhpur/` | | | |
+| 12 | ai automation agency gorakhpur | `/services/ai-agents-and-automation/` | | | |
