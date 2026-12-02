@@ -143,16 +143,16 @@ Owner:    Chandan Gupta, Balaji AI Lab
 - [-] C6.1 Conditional build skipped until Phase 3 & 4 are live and confirmed indexed (`site:balajiailab.com`)
 
 ### Phase 7 -- Internal linking & nav
-- [ ] C7.1 Decision on nav vs footer for Service Areas (keep in footer due to 1366px nav width)
-- [ ] C7.2 Link every `/services/*` page to Kushinagar & Gorakhpur; link each district page to 3+ services
-- [ ] C7.3 Verify >= 2 inbound internal links per new page
+- [x] C7.1 Decision on nav vs footer for Service Areas (keep in footer due to 1366px nav width)
+- [x] C7.2 Link every `/services/*` page to Kushinagar & Gorakhpur; link each district page to 3+ services
+- [x] C7.3 Verify >= 2 inbound internal links per new page
 
 ### Phase 8 -- Review engine
-- [ ] C8.1 Add "Leave a review" CTA in footer/contact pointing to `[OWNER TO CONFIRM: review link]`
+- [x] C8.1 Add "Leave a Google Review" CTA in footer and contact card pointing to `https://maps.app.goo.gl/rZYJkqDBt5zKFANa9` (`[OWNER TO CONFIRM: direct g.page/r review link once GBP verified]`)
 - [!] C8.2 Add `Review` + `aggregateRating` JSON-LD -- needs owner: real Google reviews after GBP verification
 
 ### Phase 9 -- Rank watchlist seed
-- [ ] C9.1 Seed Part D with 12 queries and manual incognito check instructions
+- [x] C9.1 Seed Part D with 12 queries and manual incognito check instructions
 
 ### Section 7 -- Final verification
 - [ ] C10.1 Run V1-V12 checks and log raw results
@@ -166,6 +166,7 @@ Owner:    Chandan Gupta, Balaji AI Lab
 | 24 | 2026-12-02 18:35 | C3 | software-development-company-kushinagar/index.html, sitemap.xml | Build Kushinagar district landing page with verbatim NAP, 4 live projects, 6 FAQs (`[OWNER TO CONFIRM: typical timeline]`), `ProfessionalService`+`FAQPage`+`BreadcrumbList` JSON-LD, and add to `sitemap.xml` | `build_kushinagar.py` word/title/desc check | `1,283` words (target 1200–1500), title `58` chars, desc `147` chars, `sitemap.xml` updated |
 | 25 | 2026-12-02 18:36 | C4 | software-development-company-gorakhpur/index.html, sitemap.xml | Build Gorakhpur district landing page (education/healthcare/retail focus, honest Kaptanganj office, 4 live projects, 6 FAQs, `ProfessionalService`+`FAQPage`+`BreadcrumbList` JSON-LD, `sitemap.xml`) | `build_gorakhpur.py` word/title/desc check | `1,435` words (target 1400–1800), title `57` chars, desc `147` chars, `sitemap.xml` updated |
 | 26 | 2026-12-02 18:37 | C5 | service-areas/index.html, sitemap.xml | Build `/service-areas/` Purvanchal hub listing 5 districts with unique angles, `ProfessionalService`+`BreadcrumbList` JSON-LD, and add to `sitemap.xml` | Python title/desc/JSON-LD check | Title `51` chars, desc `144` chars, valid JSON-LD, `sitemap.xml` now 31 URLs |
+| 27 | 2026-12-02 18:37 | C7, C8, C9 | 23 subpages, index.html, prod_todo.md | Add Service Areas footer links to all 23 English subpages (keeping top nav unclipped at 1366px); add "Leave a Google Review" CTA to `index.html` contact & footer; verify rank watchlist | `wire_links.py` | 23/23 English subpages updated with links to Kushinagar, Gorakhpur, and `/service-areas/`; Review CTA added; `Review`/`aggregateRating` remains `[!] BLOCKED` until real reviews exist |
 
 ## Owner action queue
 | # | Action | Why it matters | Exact steps | Blocking status |
