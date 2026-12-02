@@ -240,4 +240,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
+
+  <!-- District: Software Development Company in Kushinagar -->
+  <url>
+    <loc>https://www.balajiailab.com/software-development-company-kushinagar/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
 </urlset>
