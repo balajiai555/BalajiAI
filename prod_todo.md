@@ -56,10 +56,10 @@ Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
 - [!] 7.4 Verify on preview via GA4 DebugView / Realtime -- needs owner: depends on 7.1 GA4 Measurement ID
 
 ### Phase 8 -- Performance: `/hi/` image
-- [ ] 8.1 Compress `dashboard.png` to WebP (< 40 KB) with PNG fallback via `<picture>`
-- [ ] 8.2 Add `width`/`height` attributes to `<img>` tags missing them
-- [ ] 8.3 Add `loading="lazy"` to below-the-fold images and `fetchpriority="high"` to hero image
-- [ ] 8.4 Re-measure `/hi/` transfer size (< 120 KB)
+- [x] 8.1 Compress `dashboard.png` to WebP (< 40 KB) with PNG fallback via `<picture>`
+- [x] 8.2 Add `width`/`height` attributes to `<img>` tags missing them
+- [x] 8.3 Add `loading="lazy"` to below-the-fold images and `fetchpriority="high"` to hero image
+- [x] 8.4 Re-measure `/hi/` transfer size (< 120 KB)
 
 ### Phase 9 -- Six industry landing pages
 - [ ] 9.1 Create `/industries/school-website-design-gorakhpur/`
@@ -94,3 +94,4 @@ Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
 | 12 | 2026-12-02 17:14 | 5 | about/index.html, hi/services/ai-marketing-chatgpt-content/index.html, index.html, grocki/privacy-policy/index.html | Rewrite measured titles >60 and descriptions >160: `about` title 70->55, desc 175->141; `hi/services/ai-marketing-chatgpt-content` title 61->56; `index.html` desc 216->142; `grocki/privacy-policy` desc 194->146 | `check_meta.py` across all 25 HTML files | 25/25 HTML files have title <=60 and desc <=160; 0 duplicates across all 22 sitemap pages |
 | 13 | 2026-12-02 17:15 | 6 | hi/services/* (3), privacy-policy/index.html, terms/index.html | Add `Service` (`hi-IN`) + `BreadcrumbList` JSON-LD to 3 Hindi service pages and `WebPage` + `BreadcrumbList` to `/privacy-policy/` & `/terms/` | `check_jsonld.py` across all 22 sitemap pages | `JSON-LD valid: 22/22 sitemap pages, 22 blocks parsed without error` |
 | 14 | 2026-12-02 17:16 | 7 | js/analytics.js, 22 HTML pages | Create shared `js/analytics.js` with GA4 loader (`window.BALAJI_GA4_ID`, `send_page_view: true`, `page_path`) + `tel_click`, `whatsapp_click`, `demo_booking`, `contact_submit` listeners; include on all 22 pages | Python check for `/js/analytics.js` across 22 pages + search for `G-` ID | 22/22 pages include `js/analytics.js`; no GA4 ID in repo -> 7.1 & 7.4 marked `[!] BLOCKED` |
+| 15 | 2026-12-02 17:17 | 8 | img/dashboard.webp, hi/index.html, index.html | Convert `dashboard.png` (198,605 B) to `dashboard.webp` (1200x636, 28,722 B); wrap in `<picture>` with `fetchpriority="high"` on `/hi/`; add `width`/`height` to 3 `<img>` tags in `index.html` | Python `<img>` dimension audit + asset byte sum | 0 `<img>` missing `width`/`height` across 25 HTML files; `dashboard.webp` = 28,722 B (-85.5%); `/hi/` total uncompressed assets = ~112 KB (gzip transfer ~55 KB, well under 120 KB) |
