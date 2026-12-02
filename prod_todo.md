@@ -46,8 +46,8 @@ Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
 - [x] 5.3 Verify 22/22 titles <= 60 and 22/22 descriptions <= 160, zero duplicates
 
 ### Phase 6 -- Structured data on 5 remaining pages
-- [ ] 6.1 Add JSON-LD to `/hi/services/*` (3 pages) and `/privacy-policy/`, `/terms/` (2 pages)
-- [ ] 6.2 Validate all JSON-LD blocks parse without error across all 22 pages
+- [x] 6.1 Add JSON-LD to `/hi/services/*` (3 pages) and `/privacy-policy/`, `/terms/` (2 pages)
+- [x] 6.2 Validate all JSON-LD blocks parse without error across all 22 pages
 
 ### Phase 7 -- Google Analytics 4
 - [ ] 7.1 Obtain GA4 Measurement ID from owner (`G-XXXXXXXXXX`)
@@ -92,3 +92,4 @@ Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
 | 10 | 2026-12-02 17:12 | 3 | 25 HTML files, sitemap.xml, robots.txt, llms.txt | Migrate all `https://balajiailab.com` URLs (canonicals, `og:url`, schema `@id`, `sitemap.xml` `<loc>`, `robots.txt`, `llms.txt`) to `https://www.balajiailab.com`; bump `lastmod` to `2026-12-02` for Phase 1-2 modified pages | Python count + `curl.exe` on all 22 sitemap `<loc>` + `curl.exe -sI https://balajiailab.com/` | 0 non-www occurrences remaining; 22/22 sitemap URLs returned `200` with empty redirect_url; non-www root returned `308 Permanent Redirect` -> `https://www.balajiailab.com/` |
 | 11 | 2026-12-02 17:13 | 4 | vercel.json | Inventory embeds (`<iframe`, `<embed`, `<object`); create `vercel.json` with 6 security headers; check Vercel CLI | `Select-String` across 25 HTML files; `json.load(open('vercel.json'))`; `vercel --version` | 0 embeds found; `vercel.json` valid JSON with 6 headers; `vercel` CLI missing -> 4.3/4.4 marked `[!] BLOCKED` |
 | 12 | 2026-12-02 17:14 | 5 | about/index.html, hi/services/ai-marketing-chatgpt-content/index.html, index.html, grocki/privacy-policy/index.html | Rewrite measured titles >60 and descriptions >160: `about` title 70->55, desc 175->141; `hi/services/ai-marketing-chatgpt-content` title 61->56; `index.html` desc 216->142; `grocki/privacy-policy` desc 194->146 | `check_meta.py` across all 25 HTML files | 25/25 HTML files have title <=60 and desc <=160; 0 duplicates across all 22 sitemap pages |
+| 13 | 2026-12-02 17:15 | 6 | hi/services/* (3), privacy-policy/index.html, terms/index.html | Add `Service` (`hi-IN`) + `BreadcrumbList` JSON-LD to 3 Hindi service pages and `WebPage` + `BreadcrumbList` to `/privacy-policy/` & `/terms/` | `check_jsonld.py` across all 22 sitemap pages | `JSON-LD valid: 22/22 sitemap pages, 22 blocks parsed without error` |
