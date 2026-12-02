@@ -137,7 +137,7 @@ Owner:    Chandan Gupta, Balaji AI Lab
 - [x] C4.1 Build `/software-development-company-gorakhpur/` (1,400-1,800 words, honest Kaptanganj office, schema, `sitemap.xml`)
 
 ### Phase 5 -- Service Areas hub
-- [ ] C5.1 Build `/service-areas/` linking Kushinagar & Gorakhpur + unique sentence per district + `sitemap.xml`
+- [x] C5.1 Build `/service-areas/` linking Kushinagar & Gorakhpur + unique sentence per district + `sitemap.xml`
 
 ### Phase 6 -- Deoria, Basti, Maharajganj (Conditional)
 - [-] C6.1 Conditional build skipped until Phase 3 & 4 are live and confirmed indexed (`site:balajiailab.com`)
@@ -165,6 +165,7 @@ Owner:    Chandan Gupta, Balaji AI Lab
 | 23 | 2026-12-02 18:34 | C2 | index.html | Update home title to `Software & AI Development in Gorakhpur | Balaji AI Lab`, add 5-district line under H1, update `ProfessionalService` JSON-LD (`areaServed` 5 AdministrativeArea + `sameAs` Maps + 4 live projects), add footer links | Python title & JSON-LD check | Home title = `54` chars; `ProfessionalService` valid JSON with 5 `areaServed` districts and 7 `sameAs` URLs |
 | 24 | 2026-12-02 18:35 | C3 | software-development-company-kushinagar/index.html, sitemap.xml | Build Kushinagar district landing page with verbatim NAP, 4 live projects, 6 FAQs (`[OWNER TO CONFIRM: typical timeline]`), `ProfessionalService`+`FAQPage`+`BreadcrumbList` JSON-LD, and add to `sitemap.xml` | `build_kushinagar.py` word/title/desc check | `1,283` words (target 1200–1500), title `58` chars, desc `147` chars, `sitemap.xml` updated |
 | 25 | 2026-12-02 18:36 | C4 | software-development-company-gorakhpur/index.html, sitemap.xml | Build Gorakhpur district landing page (education/healthcare/retail focus, honest Kaptanganj office, 4 live projects, 6 FAQs, `ProfessionalService`+`FAQPage`+`BreadcrumbList` JSON-LD, `sitemap.xml`) | `build_gorakhpur.py` word/title/desc check | `1,435` words (target 1400–1800), title `57` chars, desc `147` chars, `sitemap.xml` updated |
+| 26 | 2026-12-02 18:37 | C5 | service-areas/index.html, sitemap.xml | Build `/service-areas/` Purvanchal hub listing 5 districts with unique angles, `ProfessionalService`+`BreadcrumbList` JSON-LD, and add to `sitemap.xml` | Python title/desc/JSON-LD check | Title `51` chars, desc `144` chars, valid JSON-LD, `sitemap.xml` now 31 URLs |
 
 ## Owner action queue
 | # | Action | Why it matters | Exact steps | Blocking status |

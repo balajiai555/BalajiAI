@@ -256,4 +256,12 @@
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
+
+  <!-- Hub: Purvanchal Service Areas -->
+  <url>
+    <loc>https://www.balajiailab.com/service-areas/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
 </urlset>
