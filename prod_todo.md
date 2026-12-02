@@ -28,11 +28,11 @@ Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
 - [x] 2.5 Exclude `/privacy-policy/` and `/terms/` (plain footer link only)
 
 ### Phase 3 -- Fix the host: canonical + sitemap
-- [ ] 3.1 Update all canonical tags to `https://www.balajiailab.com<path>`
-- [ ] 3.2 Update `og:url` and `twitter:card` URLs to `www`
-- [ ] 3.3 Rewrite `sitemap.xml` `<loc>` entries to `https://www.balajiailab.com`
-- [ ] 3.4 Confirm non-www host still 308-redirects to `www`
-- [ ] 3.5 Fix any absolute internal links using non-www host
+- [x] 3.1 Update all canonical tags to `https://www.balajiailab.com<path>`
+- [x] 3.2 Update `og:url` and `twitter:card` URLs to `www`
+- [x] 3.3 Rewrite `sitemap.xml` `<loc>` entries to `https://www.balajiailab.com`
+- [x] 3.4 Confirm non-www host still 308-redirects to `www`
+- [x] 3.5 Fix any absolute internal links using non-www host
 
 ### Phase 4 -- Security headers
 - [ ] 4.1 Create/update `vercel.json` with 6 security headers
@@ -89,3 +89,4 @@ Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
 | 7 | 2026-12-02 17:07 | 1 | -- | Reproduce nav clipping at 1366x900 | Edge headless `--screenshot` | `evidence/nav-1366-before.png` shows "Book Free Demo" clipped at right edge ("Book Fre") |
 | 8 | 2026-12-02 17:08 | 1 | index.html, css/style.css | Move Portfolio/Reviews/FAQ to footer; add `min-width: 0` & `flex-shrink: 1` on `.nav-menu`; keep CTA visible at 1024px | Browser subagent + Edge headless screenshots | 1024..1920px right margins: 93.39, 71.50, 114.50, 151.50, 231.50, 391.50 px (>=24px); 0 overflow; nav links height 37.19px; mobile 390px drawer opens/closes; saved `evidence/nav-1366-after.png` (597,620 B) and `evidence/nav-1280-after.png` (517,730 B) |
 | 9 | 2026-12-02 17:11 | 2 | 14 HTML pages | Add 2 "Chat on WhatsApp" CTAs (`wa.me/917081982024?text=...`, `target="_blank" rel="noopener"`) per page; exclude `/privacy-policy/` and `/terms/` | Python verification across all 22 sitemap pages | `wa.me` present on 20/22 sitemap pages (14 newly updated pages x 2 CTAs each); missing only intentionally excluded `privacy-policy/index.html` and `terms/index.html` |
+| 10 | 2026-12-02 17:12 | 3 | 25 HTML files, sitemap.xml, robots.txt, llms.txt | Migrate all `https://balajiailab.com` URLs (canonicals, `og:url`, schema `@id`, `sitemap.xml` `<loc>`, `robots.txt`, `llms.txt`) to `https://www.balajiailab.com`; bump `lastmod` to `2026-12-02` for Phase 1-2 modified pages | Python count + `curl.exe` on all 22 sitemap `<loc>` + `curl.exe -sI https://balajiailab.com/` | 0 non-www occurrences remaining; 22/22 sitemap URLs returned `200` with empty redirect_url; non-www root returned `308 Permanent Redirect` -> `https://www.balajiailab.com/` |

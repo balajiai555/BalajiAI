@@ -16,5 +16,5 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://balajiailab.com/sitemap.xml
-# LLMs Context: https://balajiailab.com/llms.txt
+Sitemap: https://www.balajiailab.com/sitemap.xml
+# LLMs Context: https://www.balajiailab.com/llms.txt
