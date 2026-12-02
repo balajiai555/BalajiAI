@@ -192,4 +192,52 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+
+  <!-- Industry: School Website Design Gorakhpur -->
+  <url>
+    <loc>https://www.balajiailab.com/industries/school-website-design-gorakhpur/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Industry: Restaurant Website Design Gorakhpur -->
+  <url>
+    <loc>https://www.balajiailab.com/industries/restaurant-website-design-gorakhpur/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Industry: Clinic & Doctor Website Design Gorakhpur -->
+  <url>
+    <loc>https://www.balajiailab.com/industries/clinic-doctor-website-design-gorakhpur/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Industry: Gym Website Design Gorakhpur -->
+  <url>
+    <loc>https://www.balajiailab.com/industries/gym-website-design-gorakhpur/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Industry: Coaching Institute Website Design Gorakhpur -->
+  <url>
+    <loc>https://www.balajiailab.com/industries/coaching-institute-website-design-gorakhpur/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Industry: Sweet Shop Website Design Gorakhpur -->
+  <url>
+    <loc>https://www.balajiailab.com/industries/sweet-shop-website-design-gorakhpur/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
 </urlset>

@@ -62,13 +62,13 @@ Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
 - [x] 8.4 Re-measure `/hi/` transfer size (< 120 KB)
 
 ### Phase 9 -- Six industry landing pages
-- [ ] 9.1 Create `/industries/school-website-design-gorakhpur/`
-- [ ] 9.2 Create `/industries/restaurant-website-design-gorakhpur/`
-- [ ] 9.3 Create `/industries/clinic-doctor-website-design-gorakhpur/`
-- [ ] 9.4 Create `/industries/gym-website-design-gorakhpur/`
-- [ ] 9.5 Create `/industries/coaching-institute-website-design-gorakhpur/`
-- [ ] 9.6 Create `/industries/sweet-shop-website-design-gorakhpur/`
-- [ ] 9.7 Cross-link, add to `sitemap.xml`, and add Industries section/dropdown on homepage
+- [x] 9.1 Create `/industries/school-website-design-gorakhpur/`
+- [x] 9.2 Create `/industries/restaurant-website-design-gorakhpur/`
+- [x] 9.3 Create `/industries/clinic-doctor-website-design-gorakhpur/`
+- [x] 9.4 Create `/industries/gym-website-design-gorakhpur/`
+- [x] 9.5 Create `/industries/coaching-institute-website-design-gorakhpur/`
+- [x] 9.6 Create `/industries/sweet-shop-website-design-gorakhpur/`
+- [x] 9.7 Cross-link, add to `sitemap.xml`, and add Industries section/dropdown on homepage
 
 ### Phase 10 -- Final verification sweep
 - [ ] 10.1 Run V1-V14 checks and log raw results
@@ -95,3 +95,4 @@ Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
 | 13 | 2026-12-02 17:15 | 6 | hi/services/* (3), privacy-policy/index.html, terms/index.html | Add `Service` (`hi-IN`) + `BreadcrumbList` JSON-LD to 3 Hindi service pages and `WebPage` + `BreadcrumbList` to `/privacy-policy/` & `/terms/` | `check_jsonld.py` across all 22 sitemap pages | `JSON-LD valid: 22/22 sitemap pages, 22 blocks parsed without error` |
 | 14 | 2026-12-02 17:16 | 7 | js/analytics.js, 22 HTML pages | Create shared `js/analytics.js` with GA4 loader (`window.BALAJI_GA4_ID`, `send_page_view: true`, `page_path`) + `tel_click`, `whatsapp_click`, `demo_booking`, `contact_submit` listeners; include on all 22 pages | Python check for `/js/analytics.js` across 22 pages + search for `G-` ID | 22/22 pages include `js/analytics.js`; no GA4 ID in repo -> 7.1 & 7.4 marked `[!] BLOCKED` |
 | 15 | 2026-12-02 17:17 | 8 | img/dashboard.webp, hi/index.html, index.html | Convert `dashboard.png` (198,605 B) to `dashboard.webp` (1200x636, 28,722 B); wrap in `<picture>` with `fetchpriority="high"` on `/hi/`; add `width`/`height` to 3 `<img>` tags in `index.html` | Python `<img>` dimension audit + asset byte sum | 0 `<img>` missing `width`/`height` across 25 HTML files; `dashboard.webp` = 28,722 B (-85.5%); `/hi/` total uncompressed assets = ~112 KB (gzip transfer ~55 KB, well under 120 KB) |
+| 16 | 2026-12-02 17:20 | 9 | industries/* (6), index.html, sitemap.xml | Create 6 Gorakhpur industry landing pages (702–847 words each, `Service`+`FAQPage`+`BreadcrumbList` JSON-LD, pre-filled WhatsApp CTAs, cross-links); add `#industries` section on `index.html`; add 6 URLs to `sitemap.xml` | `build_industries.py` word/title/desc checks | 6/6 pages created: 702–847 words, titles 47–55 chars, descs 132–140 chars; `sitemap.xml` now 28 URLs |
