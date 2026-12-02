@@ -1,0 +1,88 @@
+# prod_todo.md -- www.balajiailab.com production fixes
+
+Branch:        fix/prod-hardening
+Started:       2026-12-02 17:04 IST
+Operator:      Antigravity
+Owner:         Chandan Gupta, Balaji AI Lab
+Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
+
+## Status checklist
+
+### Phase 0 -- Baseline & inventory
+- [x] 0.1 Locate the production source tree and confirm it is the one that serves the live site
+- [x] 0.2 Record baseline measurements (see Section 4)
+- [x] 0.3 Create branch `fix/prod-hardening`
+
+### Phase 1 -- Navigation and mobile drawer
+- [ ] 1.1 Reproduce nav clipping at 1366x900 (`evidence/nav-1366-before.png`)
+- [ ] 1.2 Restructure secondary nav items (Portfolio, Reviews, FAQ) into Services dropdown / footer
+- [ ] 1.3 Ensure header uses `min-width: 0` and `flex-shrink` so CTA never clips
+- [ ] 1.4 Verify at 1024, 1280, 1366, 1440, 1600, 1920 px (screenshots at 1366 and 1280)
+- [ ] 1.5 Verify mobile drawer at 390px
+
+### Phase 2 -- WhatsApp CTA on all 22 pages
+- [ ] 2.1 Read exact WhatsApp number from existing markup
+- [ ] 2.2 Add "Chat on WhatsApp" CTA to 16 missing pages (hero + before footer)
+- [ ] 2.3 Pre-filled page-specific `text=` message per page
+- [ ] 2.4 Add `rel="noopener" target="_blank"` on every external WhatsApp link
+- [ ] 2.5 Exclude `/privacy-policy/` and `/terms/` (plain footer link only)
+
+### Phase 3 -- Fix the host: canonical + sitemap
+- [ ] 3.1 Update all canonical tags to `https://www.balajiailab.com<path>`
+- [ ] 3.2 Update `og:url` and `twitter:card` URLs to `www`
+- [ ] 3.3 Rewrite `sitemap.xml` `<loc>` entries to `https://www.balajiailab.com`
+- [ ] 3.4 Confirm non-www host still 308-redirects to `www`
+- [ ] 3.5 Fix any absolute internal links using non-www host
+
+### Phase 4 -- Security headers
+- [ ] 4.1 Create/update `vercel.json` with 6 security headers
+- [ ] 4.2 Inventory embeds (`iframe`, `embed`, `object`) before deploying
+- [ ] 4.3 Test on Vercel preview URL (no CSP violations, fonts/icons load)
+- [ ] 4.4 Promote to production and verify headers via `curl -sI`
+
+### Phase 5 -- Titles and meta descriptions
+- [ ] 5.1 Rewrite 6 titles > 60 chars to <= 60 chars
+- [ ] 5.2 Rewrite 8 meta descriptions > 160 chars to 140-155 chars
+- [ ] 5.3 Verify 22/22 titles <= 60 and 22/22 descriptions <= 160, zero duplicates
+
+### Phase 6 -- Structured data on 5 remaining pages
+- [ ] 6.1 Add JSON-LD to `/hi/services/*` (3 pages) and `/privacy-policy/`, `/terms/` (2 pages)
+- [ ] 6.2 Validate all JSON-LD blocks parse without error across all 22 pages
+
+### Phase 7 -- Google Analytics 4
+- [ ] 7.1 Obtain GA4 Measurement ID from owner (`G-XXXXXXXXXX`)
+- [ ] 7.2 Add gtag snippet to shared `js/main.js`
+- [ ] 7.3 Instrument `tel_click`, `whatsapp_click`, `demo_booking`, `contact_submit`
+- [ ] 7.4 Verify on preview via GA4 DebugView / Realtime
+
+### Phase 8 -- Performance: `/hi/` image
+- [ ] 8.1 Compress `dashboard.png` to WebP (< 40 KB) with PNG fallback via `<picture>`
+- [ ] 8.2 Add `width`/`height` attributes to `<img>` tags missing them
+- [ ] 8.3 Add `loading="lazy"` to below-the-fold images and `fetchpriority="high"` to hero image
+- [ ] 8.4 Re-measure `/hi/` transfer size (< 120 KB)
+
+### Phase 9 -- Six industry landing pages
+- [ ] 9.1 Create `/industries/school-website-design-gorakhpur/`
+- [ ] 9.2 Create `/industries/restaurant-website-design-gorakhpur/`
+- [ ] 9.3 Create `/industries/clinic-doctor-website-design-gorakhpur/`
+- [ ] 9.4 Create `/industries/gym-website-design-gorakhpur/`
+- [ ] 9.5 Create `/industries/coaching-institute-website-design-gorakhpur/`
+- [ ] 9.6 Create `/industries/sweet-shop-website-design-gorakhpur/`
+- [ ] 9.7 Cross-link, add to `sitemap.xml`, and add Industries section/dropdown on homepage
+
+### Phase 10 -- Final verification sweep
+- [ ] 10.1 Run V1-V14 checks and log raw results
+
+### Phase 11 -- Newer build note
+- [ ] 11.1 Document existence of newer single-page build if found on disk
+
+## Operations log
+
+| # | IST time | Phase | Files | Operation | Verification | Result |
+|---|----------|-------|-------|-----------|--------------|--------|
+| 1 | 2026-12-02 17:04 | 0 | -- | Locate source tree & remote | `Get-ChildItem e:\social`; `git remote -v`; `curl -sI https://www.balajiailab.com/` | `e:\social` (`index.html` 121,983 B, `llms.txt` 4,908 B, `robots.txt` 289 B); remote `balajiai555/BalajiAI.git`; live returns 200 `x-vercel-cache: HIT` |
+| 2 | 2026-12-02 17:05 | 0 | -- | Curl 10 sample URLs for status & headers | `curl.exe -sI` on 10 URLs | 10/10 returned `HTTP/1.1 200 OK`; HSTS=True on 10/10; CSP=False on 10/10 |
+| 3 | 2026-12-02 17:05 | 0 | sitemap.xml | Count sitemap URLs & host | `audit.py` XML parse | 22 `<loc>` entries; 22/22 on `https://balajiailab.com` (non-www) |
+| 4 | 2026-12-02 17:05 | 0 | **/*.html | Count canonicals, non-www hrefs, wa.me, titles, descriptions, schema | `audit.py` across 25 HTML files (22 sitemap + 3 grocki/*) | canonical: 25/25 (22/22 sitemap); non-www href: 25/25; missing wa.me: 16/22 sitemap (19/25 total); titles >60: 2 (`about/index.html` 70, `hi/services/ai-marketing-chatgpt-content/index.html` 61) [discrepancy vs prompt's 6]; desc >160: 3 (`index.html` 216, `about/index.html` 175, `grocki/privacy-policy/index.html` 194) [discrepancy vs prompt's 8]; no `@type`: 5/22 sitemap (7/25 total) |
+| 5 | 2026-12-02 17:05 | 0 | img/dashboard.png | Check `/hi/` hero image size | `Get-ChildItem -Filter *dashboard*` | `E:\social\img\dashboard.png` = 198,605 bytes (~194 KB) |
+| 6 | 2026-12-02 17:05 | 0 | -- | Create branch | `git checkout -b fix/prod-hardening` | Switched to new branch `fix/prod-hardening` |
