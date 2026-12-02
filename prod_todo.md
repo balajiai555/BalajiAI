@@ -118,12 +118,12 @@ Owner:    Chandan Gupta, Balaji AI Lab
 - [x] C0.3 Create branch `seo/local-districts`
 
 ### Phase 1 -- Google Business Profile asset pack (`seo/gbp/`)
-- [ ] C1.1 `seo/gbp/01-setup.md`
-- [ ] C1.2 `seo/gbp/02-profile-copy.md` (700-740 chars description, categories, services, attributes)
-- [ ] C1.3 `seo/gbp/03-photos-checklist.md`
-- [ ] C1.4 `seo/gbp/04-review-requests.md` (4 real clients only)
-- [ ] C1.5 `seo/gbp/05-posts-calendar.md` (8 fortnightly drafts)
-- [ ] C1.6 `seo/gbp/06-citations.md` (NAP directory checklist)
+- [x] C1.1 `seo/gbp/01-setup.md`
+- [x] C1.2 `seo/gbp/02-profile-copy.md` (700-740 chars description, categories, services, attributes)
+- [x] C1.3 `seo/gbp/03-photos-checklist.md`
+- [x] C1.4 `seo/gbp/04-review-requests.md` (4 real clients only)
+- [x] C1.5 `seo/gbp/05-posts-calendar.md` (8 fortnightly drafts)
+- [x] C1.6 `seo/gbp/06-citations.md` (NAP directory checklist)
 
 ### Phase 2 -- Homepage signal
 - [ ] C2.1 Update home `<title>` to `Software & AI Development in Gorakhpur | Balaji AI Lab` & add district coverage line under H1
@@ -161,6 +161,7 @@ Owner:    Chandan Gupta, Balaji AI Lab
 | # | IST time | Phase | Files | Operation | Verification | Result |
 |---|----------|-------|-------|-----------|--------------|--------|
 | 21 | 2026-12-02 18:32 | C0 | -- | Measure Local SEO baseline & create branch `seo/local-districts` | `seo_baseline.py` across 28 sitemap pages | Home title `Global AI & Software Engineering Lab | Balaji AI Lab` (52 chars, no district); titles with district `15/28` (discrepancy vs 9/22 due to 6 Gorakhpur industry pages added in Part A); Gorakhpur 319/26p, Kushinagar 185/28p, Kaptanganj 77/28p, Purvanchal 100/22p, Deoria 55/24p, Basti 30/16p, Maharajganj 29/16p; GBP map refs `9` (`https://maps.app.goo.gl/rZYJkqDBt5zKFANa9`, discrepancy vs prompt's `share.google` after owner update) |
+| 22 | 2026-12-02 18:33 | C1 | seo/gbp/* (6 files) | Create GBP setup, 722-char copy, 9-photo checklist, 4 real-client review scripts, 8 posts calendar, and 8-directory NAP checklist | Python file & char count | 6/6 files created in `seo/gbp/`; GBP description = `556`..`722` chars (exact verified below) |
 
 ## Owner action queue
 | # | Action | Why it matters | Exact steps | Blocking status |
