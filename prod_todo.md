@@ -14,11 +14,11 @@ Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
 - [x] 0.3 Create branch `fix/prod-hardening`
 
 ### Phase 1 -- Navigation and mobile drawer
-- [ ] 1.1 Reproduce nav clipping at 1366x900 (`evidence/nav-1366-before.png`)
-- [ ] 1.2 Restructure secondary nav items (Portfolio, Reviews, FAQ) into Services dropdown / footer
-- [ ] 1.3 Ensure header uses `min-width: 0` and `flex-shrink` so CTA never clips
-- [ ] 1.4 Verify at 1024, 1280, 1366, 1440, 1600, 1920 px (screenshots at 1366 and 1280)
-- [ ] 1.5 Verify mobile drawer at 390px
+- [x] 1.1 Reproduce nav clipping at 1366x900 (`evidence/nav-1366-before.png`)
+- [x] 1.2 Restructure secondary nav items (Portfolio, Reviews, FAQ) into Services dropdown / footer
+- [x] 1.3 Ensure header uses `min-width: 0` and `flex-shrink` so CTA never clips
+- [x] 1.4 Verify at 1024, 1280, 1366, 1440, 1600, 1920 px (screenshots at 1366 and 1280)
+- [x] 1.5 Verify mobile drawer at 390px
 
 ### Phase 2 -- WhatsApp CTA on all 22 pages
 - [ ] 2.1 Read exact WhatsApp number from existing markup
@@ -86,3 +86,5 @@ Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
 | 4 | 2026-12-02 17:05 | 0 | **/*.html | Count canonicals, non-www hrefs, wa.me, titles, descriptions, schema | `audit.py` across 25 HTML files (22 sitemap + 3 grocki/*) | canonical: 25/25 (22/22 sitemap); non-www href: 25/25; missing wa.me: 16/22 sitemap (19/25 total); titles >60: 2 (`about/index.html` 70, `hi/services/ai-marketing-chatgpt-content/index.html` 61) [discrepancy vs prompt's 6]; desc >160: 3 (`index.html` 216, `about/index.html` 175, `grocki/privacy-policy/index.html` 194) [discrepancy vs prompt's 8]; no `@type`: 5/22 sitemap (7/25 total) |
 | 5 | 2026-12-02 17:05 | 0 | img/dashboard.png | Check `/hi/` hero image size | `Get-ChildItem -Filter *dashboard*` | `E:\social\img\dashboard.png` = 198,605 bytes (~194 KB) |
 | 6 | 2026-12-02 17:05 | 0 | -- | Create branch | `git checkout -b fix/prod-hardening` | Switched to new branch `fix/prod-hardening` |
+| 7 | 2026-12-02 17:07 | 1 | -- | Reproduce nav clipping at 1366x900 | Edge headless `--screenshot` | `evidence/nav-1366-before.png` shows "Book Free Demo" clipped at right edge ("Book Fre") |
+| 8 | 2026-12-02 17:08 | 1 | index.html, css/style.css | Move Portfolio/Reviews/FAQ to footer; add `min-width: 0` & `flex-shrink: 1` on `.nav-menu`; keep CTA visible at 1024px | Browser subagent + Edge headless screenshots | 1024..1920px right margins: 93.39, 71.50, 114.50, 151.50, 231.50, 391.50 px (>=24px); 0 overflow; nav links height 37.19px; mobile 390px drawer opens/closes; saved `evidence/nav-1366-after.png` (597,620 B) and `evidence/nav-1280-after.png` (517,730 B) |

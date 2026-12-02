@@ -400,7 +400,8 @@ ul {
   align-items: center;
   justify-content: space-between;
   height: 72px;
-  gap: 1.5rem;
+  gap: 1.25rem;
+  min-width: 0;
 }
 
 .brand-logo {
@@ -419,10 +420,12 @@ ul {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 1.35rem;
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
+  min-width: 0;
+  flex-shrink: 1;
 }
 
 .nav-item {
@@ -2334,11 +2337,6 @@ textarea.form-control {
 
   .hamburger-btn {
     display: inline-flex;
-  }
-
-  /* Remove bulky book button from header on tablet & mobile */
-  .header-actions .btn-primary {
-    display: none !important;
   }
 }
 
