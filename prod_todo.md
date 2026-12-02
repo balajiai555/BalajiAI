@@ -21,11 +21,11 @@ Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
 - [x] 1.5 Verify mobile drawer at 390px
 
 ### Phase 2 -- WhatsApp CTA on all 22 pages
-- [ ] 2.1 Read exact WhatsApp number from existing markup
-- [ ] 2.2 Add "Chat on WhatsApp" CTA to 16 missing pages (hero + before footer)
-- [ ] 2.3 Pre-filled page-specific `text=` message per page
-- [ ] 2.4 Add `rel="noopener" target="_blank"` on every external WhatsApp link
-- [ ] 2.5 Exclude `/privacy-policy/` and `/terms/` (plain footer link only)
+- [x] 2.1 Read exact WhatsApp number from existing markup
+- [x] 2.2 Add "Chat on WhatsApp" CTA to 16 missing pages (hero + before footer)
+- [x] 2.3 Pre-filled page-specific `text=` message per page
+- [x] 2.4 Add `rel="noopener" target="_blank"` on every external WhatsApp link
+- [x] 2.5 Exclude `/privacy-policy/` and `/terms/` (plain footer link only)
 
 ### Phase 3 -- Fix the host: canonical + sitemap
 - [ ] 3.1 Update all canonical tags to `https://www.balajiailab.com<path>`
@@ -88,3 +88,4 @@ Rollback:      `git revert <sha>` per phase; Vercel keeps every deployment
 | 6 | 2026-12-02 17:05 | 0 | -- | Create branch | `git checkout -b fix/prod-hardening` | Switched to new branch `fix/prod-hardening` |
 | 7 | 2026-12-02 17:07 | 1 | -- | Reproduce nav clipping at 1366x900 | Edge headless `--screenshot` | `evidence/nav-1366-before.png` shows "Book Free Demo" clipped at right edge ("Book Fre") |
 | 8 | 2026-12-02 17:08 | 1 | index.html, css/style.css | Move Portfolio/Reviews/FAQ to footer; add `min-width: 0` & `flex-shrink: 1` on `.nav-menu`; keep CTA visible at 1024px | Browser subagent + Edge headless screenshots | 1024..1920px right margins: 93.39, 71.50, 114.50, 151.50, 231.50, 391.50 px (>=24px); 0 overflow; nav links height 37.19px; mobile 390px drawer opens/closes; saved `evidence/nav-1366-after.png` (597,620 B) and `evidence/nav-1280-after.png` (517,730 B) |
+| 9 | 2026-12-02 17:11 | 2 | 14 HTML pages | Add 2 "Chat on WhatsApp" CTAs (`wa.me/917081982024?text=...`, `target="_blank" rel="noopener"`) per page; exclude `/privacy-policy/` and `/terms/` | Python verification across all 22 sitemap pages | `wa.me` present on 20/22 sitemap pages (14 newly updated pages x 2 CTAs each); missing only intentionally excluded `privacy-policy/index.html` and `terms/index.html` |
