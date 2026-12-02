@@ -155,7 +155,7 @@ Owner:    Chandan Gupta, Balaji AI Lab
 - [x] C9.1 Seed Part D with 12 queries and manual incognito check instructions
 
 ### Section 7 -- Final verification
-- [ ] C10.1 Run V1-V12 checks and log raw results
+- [x] C10.1 Run V1-V12 checks and log raw results
 
 ## Local SEO Operations log
 | # | IST time | Phase | Files | Operation | Verification | Result |
@@ -167,6 +167,7 @@ Owner:    Chandan Gupta, Balaji AI Lab
 | 25 | 2026-12-02 18:36 | C4 | software-development-company-gorakhpur/index.html, sitemap.xml | Build Gorakhpur district landing page (education/healthcare/retail focus, honest Kaptanganj office, 4 live projects, 6 FAQs, `ProfessionalService`+`FAQPage`+`BreadcrumbList` JSON-LD, `sitemap.xml`) | `build_gorakhpur.py` word/title/desc check | `1,435` words (target 1400–1800), title `57` chars, desc `147` chars, `sitemap.xml` updated |
 | 26 | 2026-12-02 18:37 | C5 | service-areas/index.html, sitemap.xml | Build `/service-areas/` Purvanchal hub listing 5 districts with unique angles, `ProfessionalService`+`BreadcrumbList` JSON-LD, and add to `sitemap.xml` | Python title/desc/JSON-LD check | Title `51` chars, desc `144` chars, valid JSON-LD, `sitemap.xml` now 31 URLs |
 | 27 | 2026-12-02 18:37 | C7, C8, C9 | 23 subpages, index.html, prod_todo.md | Add Service Areas footer links to all 23 English subpages (keeping top nav unclipped at 1366px); add "Leave a Google Review" CTA to `index.html` contact & footer; verify rank watchlist | `wire_links.py` | 23/23 English subpages updated with links to Kushinagar, Gorakhpur, and `/service-areas/`; Review CTA added; `Review`/`aggregateRating` remains `[!] BLOCKED` until real reviews exist |
+| 28 | 2026-12-02 18:39 | C10 | prod_todo.md | Run Section 7 V1–V12 checks across all 31 sitemap URLs & 390px mobile browser verification | `verify_local_seo.py` + Browser subagent | V1–V4: `31/31` local `200`, `sitemap.xml` on `www`; V5: `0` H1!=1; V6: `31/31` valid JSON-LD (`areaServed` on new pages); V7: `0` oversized/dup titles or descs; V8: `0` duplicated body paragraphs; V9: `0` banned claims; V10: `26` inbound links each; V11: `0` horizontal overflow at 390px (`maxContainerRight=374.67 <= 375`); V12: `/hi/` renders Hindi cleanly |
 
 ## Owner action queue
 | # | Action | Why it matters | Exact steps | Blocking status |
