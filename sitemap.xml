@@ -248,4 +248,12 @@
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
+
+  <!-- District: Software Development Company in Gorakhpur -->
+  <url>
+    <loc>https://www.balajiailab.com/software-development-company-gorakhpur/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
 </urlset>

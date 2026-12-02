@@ -134,7 +134,7 @@ Owner:    Chandan Gupta, Balaji AI Lab
 - [x] C3.1 Build `/software-development-company-kushinagar/` (1,200-1,500 words, 10 sections, schema, `sitemap.xml`)
 
 ### Phase 4 -- Gorakhpur district page
-- [ ] C4.1 Build `/software-development-company-gorakhpur/` (1,400-1,800 words, honest Kaptanganj office, schema, `sitemap.xml`)
+- [x] C4.1 Build `/software-development-company-gorakhpur/` (1,400-1,800 words, honest Kaptanganj office, schema, `sitemap.xml`)
 
 ### Phase 5 -- Service Areas hub
 - [ ] C5.1 Build `/service-areas/` linking Kushinagar & Gorakhpur + unique sentence per district + `sitemap.xml`
@@ -164,6 +164,7 @@ Owner:    Chandan Gupta, Balaji AI Lab
 | 22 | 2026-12-02 18:33 | C1 | seo/gbp/* (6 files) | Create GBP setup, 722-char copy, 9-photo checklist, 4 real-client review scripts, 8 posts calendar, and 8-directory NAP checklist | Python file & char count | 6/6 files created in `seo/gbp/`; GBP description = `556`..`722` chars (exact verified below) |
 | 23 | 2026-12-02 18:34 | C2 | index.html | Update home title to `Software & AI Development in Gorakhpur | Balaji AI Lab`, add 5-district line under H1, update `ProfessionalService` JSON-LD (`areaServed` 5 AdministrativeArea + `sameAs` Maps + 4 live projects), add footer links | Python title & JSON-LD check | Home title = `54` chars; `ProfessionalService` valid JSON with 5 `areaServed` districts and 7 `sameAs` URLs |
 | 24 | 2026-12-02 18:35 | C3 | software-development-company-kushinagar/index.html, sitemap.xml | Build Kushinagar district landing page with verbatim NAP, 4 live projects, 6 FAQs (`[OWNER TO CONFIRM: typical timeline]`), `ProfessionalService`+`FAQPage`+`BreadcrumbList` JSON-LD, and add to `sitemap.xml` | `build_kushinagar.py` word/title/desc check | `1,283` words (target 1200–1500), title `58` chars, desc `147` chars, `sitemap.xml` updated |
+| 25 | 2026-12-02 18:36 | C4 | software-development-company-gorakhpur/index.html, sitemap.xml | Build Gorakhpur district landing page (education/healthcare/retail focus, honest Kaptanganj office, 4 live projects, 6 FAQs, `ProfessionalService`+`FAQPage`+`BreadcrumbList` JSON-LD, `sitemap.xml`) | `build_gorakhpur.py` word/title/desc check | `1,435` words (target 1400–1800), title `57` chars, desc `147` chars, `sitemap.xml` updated |
 
 ## Owner action queue
 | # | Action | Why it matters | Exact steps | Blocking status |
